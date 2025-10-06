@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Drama Directory</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #1e1e2f;
+      color: #e4e4e4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff6b81;
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    h1::before {
+      content: "🎬 ";
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #cfcfcf;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .count {
+      text-align: center;
+      font-size: 18px;
+      color: #00e6ac;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #2b2b3c;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .emoji {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #ff4d6d;
+      margin-bottom: 6px;
+    }
+
+    .details {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    .details p {
+      margin: 4px 0;
+    }
+
+    .rating {
+      color: #ffd43b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>K-Drama Directory</h1>
+  <p class="subtitle">Explore the best Korean dramas</p>
+  <div class="count" id="count"></div>
+  <div class="container" id="drama-container"></div>
+
+  <script>
+   
+    const kdramas = [
+      { title: "Crash Landing on You", year: 2019, genre: "Romance, Comedy, Drama", rating: 9.1, episodes: 16 },
+      { title: "Squid Game", year: 2021, genre: "Thriller, Drama, Mystery", rating: 8.9, episodes: 9 },
+      { title: "Queen of Tears", year: 2024, genre: "Romance, Drama", rating: 9.3, episodes: 16 },
+      { title: "Lovely Runner", year: 2024, genre: "Romance, Fantasy", rating: 9.2, episodes: 16 },
+      { title: "Hospital Playlist", year: 2020, genre: "Medical, Slice of Life", rating: 9.1, episodes: 24 },
+      { title: "Moving", year: 2023, genre: "Action, Supernatural", rating: 9.0, episodes: 20 },
+      { title: "Itaewon Class", year: 2020, genre: "Drama", rating: 8.8, episodes: 16 },
+      { title: "Vincenzo", year: 2021, genre: "Crime, Comedy, Action", rating: 8.9, episodes: 20 },
+      { title: "Business Proposal", year: 2022, genre: "Romantic Comedy", rating: 8.3, episodes: 12 },
+      { title: "Goblin", year: 2016, genre: "Fantasy, Romance", rating: 9.0, episodes: 16 },
+      { title: "The Glory", year: 2022, genre: "Thriller, Drama", rating: 9.0, episodes: 16 },
+      { title: "Start-Up", year: 2020, genre: "Romance, Business", rating: 8.2, episodes: 16 }
+    ];
+
+    const emojis = ["😂", "🥰", "💫", "❤️", "🔥", "🌙", "⭐", "🎬", "🌈", "🎧", "💎", "💥"];
+    const container = document.getElementById("drama-container");
+    const countDisplay = document.getElementById("count");
+
+    countDisplay.textContent = `Total Dramas Available: ${kdramas.length}`;
+
+    kdramas.forEach(drama => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+
+      const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+      card.innerHTML = `
+        <div class="emoji">${emoji}</div>
+        <div class="title">${drama.title}</div>
+        <div class="details">
+          <p><span style="color:#00e6ac;"><strong>Year:</strong> ${drama.year}</span></p>
+          <p><em>${drama.genre}</em></p>
+          <p><span class="rating">⭐ ${drama.rating}</span> <span style="float:right;">Episodes: ${drama.episodes}</span></p>
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+  </script>
+</body>
+</html>
